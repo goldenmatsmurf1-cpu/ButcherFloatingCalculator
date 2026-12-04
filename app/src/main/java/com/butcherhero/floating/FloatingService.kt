@@ -47,7 +47,15 @@ class FloatingService : Service() {
             .setContentText("Tocca la bolla flottante per aprire il calcolatore.")
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .build()
-        startForeground(41, notification)
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(
+                41,
+                notification,
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(41, notification)
+        }
     }
 
     private fun overlayType(): Int =
